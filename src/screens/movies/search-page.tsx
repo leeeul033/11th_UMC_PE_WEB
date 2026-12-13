@@ -25,6 +25,21 @@ export function SearchPage() {
         영화 검색
       </h1>
 
+      <form action="/search" method="get" className="mb-6 flex gap-2">
+        <input
+          key={normalizedQuery}
+          type="search"
+          name="query"
+          defaultValue={normalizedQuery}
+          placeholder="영화 제목을 입력해 주세요"
+          aria-label="영화 제목"
+          className="w-full rounded-lg border border-gray-300 px-4 py-2"
+        />
+        <button type="submit" className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white">
+          검색
+        </button>
+      </form>
+
       {!normalizedQuery ? (
         <p className="text-gray-500">검색어를 입력해 주세요.</p>
       ) : searchQuery.isLoading ? (
